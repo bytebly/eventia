@@ -73,10 +73,10 @@ export const site = {
   },
 
   /** Add your real profile URLs – icons appear automatically for every entry that has an href. */
-  social: [
-    { name: 'Instagram', href: '' },
-    { name: 'Facebook', href: '' },
-    { name: 'LinkedIn', href: '' },
+    social: [
+    { name: 'Instagram', href: 'https://www.instagram.com/your-page/' },
+    { name: 'Facebook', href: 'https://www.facebook.com/your-page/' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/your-page/' },
   ],
 };
 

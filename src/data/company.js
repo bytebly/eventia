@@ -6,12 +6,14 @@ export const segments = [
     name: 'Orthopaedics',
     icon: 'Bone',
     blurb: 'Pain relief, muscle relaxants, bone health and nerve support for orthopaedic practice.',
+    totalProducts: 15, // put your real total here; shown as "25+ products"
   },
   {
     slug: 'gynaecology',
     name: 'Gynaecology',
     icon: 'Baby',
     blurb: 'Pre-conception, pregnancy and women\u2019s health nutrition and care.',
+    totalProducts: 12, // put your real total here; shown as "20+ products"
   },
   {
     slug: 'physician',
@@ -45,9 +47,9 @@ export const vision = {
 export const mission = {
   title: 'Our Mission',
   paragraphs: [
-    'Our mission is to make quality pharmaceutical products accessible through reliable sourcing, responsible marketing, and strong business partnerships. We strive to build lasting relationships with healthcare professionals, pharmaceutical manufacturers, and business partners through integrity, transparency, and a commitment to customer satisfaction.',
-    'We aim to contribute to a healthier society by supporting the responsible availability and promotion of pharmaceutical products while maintaining high standards of professionalism and ethical business practices.',
-  ],
+  'Our mission is to make quality pharmaceutical products accessible globally through reliable sourcing, responsible marketing, and strong business partnerships. Alongside serving our domestic market, we are committed to expanding our reach by exporting trusted pharmaceutical products to international markets and building lasting relationships with healthcare professionals, manufacturers, and global partners through integrity, transparency, and a commitment to customer satisfaction.',
+  'We aim to contribute to a healthier society worldwide by supporting the responsible availability and promotion of pharmaceutical products while maintaining high standards of professionalism and ethical business practices.',
+],
 };
 
 /** The EVENTIA acrostic from the company values poster. */

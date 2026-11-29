@@ -19,7 +19,8 @@ export default function SegmentGrid({ compact = false }) {
     <Stagger as="ul" stagger={0.1} className={cn('grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4', compact && 'lg:gap-6')}>
       {segments.map((s) => {
         const Icon = icons[s.icon];
-        const count = productsInSegment(s.slug).length;
+               const listed = productsInSegment(s.slug).length;
+        const count = s.totalProducts && s.totalProducts > listed ? `${s.totalProducts}+` : listed;
         return (
           <StaggerItem as="li" key={s.slug} className="h-full">
             <m.div whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 280, damping: 20 }} className="h-full">

@@ -37,7 +37,8 @@ export default function ProductCatalog() {
   return (
     <section className="wrap section-y !pt-10 md:!pt-14" aria-label="Product catalogue">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Filter by segment" className="flex flex-wrap gap-2">
+        {/* Phones: "All Products" full width, then 2 even columns. sm and up: normal row of pills. */}
+        <div role="group" aria-label="Filter by segment" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {chips.map(([value, label]) => {
             const active = segment === value;
             return (
@@ -47,7 +48,8 @@ export default function ProductCatalog() {
                 aria-pressed={active}
                 onClick={() => setSegment(value)}
                 className={cn(
-                  'min-h-11 rounded-full border-2 px-5 text-[14px] font-bold transition-colors duration-300',
+                  'flex min-h-11 items-center justify-center rounded-full border-2 px-3 text-center text-[13px] font-bold transition-colors duration-300 sm:px-5 sm:text-[14px]',
+                  value === 'all' && 'col-span-2 sm:col-auto',
                   active ? 'border-brand-deep bg-brand-deep text-white' : 'border-ink/15 text-ink hover:border-brand hover:text-brand-deep',
                 )}
               >
@@ -83,7 +85,8 @@ export default function ProductCatalog() {
         {segment !== 'all' ? ` in ${SEGMENTS[segment]}` : ''}
       </p>
 
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* Phones: 2 columns. Tablet: 2. Laptop: 3. Large screens: 4. */}
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <m.li
