@@ -1,11 +1,13 @@
 import LegalPage from '@/components/ui/LegalPage';
+import { pageMeta } from '@/lib/seo';
 import { site } from '@/data/site';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Privacy Policy',
-  description: `How ${site.name} collects, uses and protects information submitted through this website.`,
-  alternates: { canonical: '/privacy-policy' },
-};
+  description:
+    `How ${site.name} collects, uses and protects information submitted through this website.`,
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

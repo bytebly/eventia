@@ -2,9 +2,11 @@
  * Global site settings – the single source of truth for company details.
  * Every page, the footer, the structured data (SEO/GEO) and /llms.txt read from here.
  */
+// Canonical production domain. Override with NEXT_PUBLIC_SITE_URL (e.g. for a staging site).
+const PRODUCTION_URL = 'https://www.eventiapharma.com';
 const url =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+  (process.env.NODE_ENV === 'production' ? PRODUCTION_URL : 'http://localhost:3000');
 
 const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
@@ -12,6 +14,9 @@ export const site = {
   url: url.replace(/\/$/, ''),
   name: 'Eventia Pharmaceuticals',
   shortName: 'Eventia',
+  /** Other names people and AI engines may use for the company – helps entity matching (SEO/GEO). */
+  alternateNames: ['Eventia Pharma', 'Eventia Pharmaceutical', 'eventiapharma.com'],
+  domain: 'eventiapharma.com',
   tagline: 'Life is Worth Living',
   description:
     'Pharmaceutical marketing company, established 2019, serving orthopaedic, gynaecology, physician and general practice doctors across Gujarat, Maharashtra and Rajasthan.',
@@ -72,8 +77,9 @@ export const site = {
     teamLabel: '40+',
   },
 
-  /** Add your real profile URLs – icons appear automatically for every entry that has an href. */
-    social: [
+  /** Add your real profile URLs – icons appear automatically for every entry that has an href.
+   *  Entries containing "your-page" are placeholders and are ignored by the footer and the schema. */
+  social: [
     { name: 'Instagram', href: 'https://www.instagram.com/your-page/' },
     { name: 'Facebook', href: 'https://www.facebook.com/your-page/' },
     { name: 'LinkedIn', href: 'https://www.linkedin.com/company/your-page/' },
@@ -81,3 +87,6 @@ export const site = {
 };
 
 export const primaryOffice = site.offices[0];
+
+/** Social profiles that have been filled in with a real URL (placeholders are skipped). */
+export const realSocial = site.social.filter((s) => s.href && !s.href.includes('your-page'));

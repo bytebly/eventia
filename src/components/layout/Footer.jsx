@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Navigation, Phone, ArrowUpRight } from 'lucide-react';
 import { footerColumns } from '@/data/navigation';
-import { site } from '@/data/site';
+import { site, realSocial } from '@/data/site';
 
 const socialPaths = {
   LinkedIn:
@@ -44,7 +44,7 @@ function LinkList({ links }) {
 }
 
 export default function Footer() {
-  const socials = site.social.filter((s) => s.href);
+  const socials = realSocial;
   const year = new Date().getFullYear();
 
   return (

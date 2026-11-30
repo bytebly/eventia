@@ -50,6 +50,14 @@ Drop JPG/PNG/WebP files into `public/images/…` and use `<Photo src="/images/�
 - Clean sitemap (pages + 33 product pages with images), semantic HTML (one `h1` per page, landmarks, `lang="en-IN"`), self-hosted fonts, optimised images, fast static pages.
 - **Favicons / app icons:** `favicon.ico`, SVG icon, 16/32/192/512 PNG, maskable icon, Apple touch icon, Windows tile + `browserconfig.xml`, and a web-app manifest.
 
+## SEO & GEO – eventiapharma.com
+- Domain is set in `src/data/site.js` (falls back to `https://www.eventiapharma.com` in production) and in `NEXT_PUBLIC_SITE_URL`.
+- `src/lib/seo.js` → `pageMeta()` builds title, description, canonical, og:url, Open Graph and Twitter for every page. Use it for any new page.
+- `src/lib/schema.js` → Organization (alt names, credentials), WebSite, LocalBusiness x2, WebPage/AboutPage/CollectionPage, FAQPage, Product.
+- Apex `eventiapharma.com` 301-redirects to `www` (`next.config.mjs`). Also set the redirect in your host's domain settings.
+- Bump `CONTENT_UPDATED` in `src/app/sitemap.js` when content changes.
+- After launch: add the site in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml`, put the tokens in `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`.
+
 ## Security summary
 - Security headers on every response (`next.config.mjs`): strict CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, COOP, Permissions-Policy. No `X-Powered-By`.
 - Contact API: same-origin/CSRF check, per-IP rate limit, size + content-type limits, strict Zod validation and sanitising, honeypot + timing bot traps, generic errors, `no-store`, secrets stay server-side, spreadsheet formula-injection guard, Google-URL allow-list for the webhook.

@@ -23,11 +23,13 @@ export async function generateMetadata({ params }) {
   if (!p) return {};
   const description = productMetaDescription(p);
   return {
-    title: `${p.name} ${p.form}`,
+    title: `${p.name} ${p.form} \u2013 ${p.segments.map((s) => SEGMENTS[s]).join(' & ')}`,
     description,
     alternates: { canonical: productUrl(p) },
     openGraph: {
       type: 'website',
+      siteName: site.name,
+      locale: 'en_IN',
       title: `${p.name} ${p.form} | ${site.name}`,
       description,
       url: productUrl(p),

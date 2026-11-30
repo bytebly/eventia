@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { pageMeta } from '@/lib/seo';
 import { Mail, MapPin, Navigation, Phone, ArrowUpRight } from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import ContactForm from '@/components/contact/ContactForm';
@@ -7,12 +8,12 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumb } from '@/lib/schema';
 import { site } from '@/data/site';
 
-export const metadata = {
-  title: 'Contact Us – Mumbai & Ahmedabad',
+export const metadata = pageMeta({
+  title: 'Contact Us \u2013 Mumbai & Ahmedabad Offices',
   description:
-    'Contact Eventia Pharmaceuticals: head office in Malad (West), Mumbai and an office on S.G. Highway, Ahmedabad. Call +91 98981 81701 or send a message.',
-  alternates: { canonical: '/contact' },
-};
+    `Contact Eventia Pharmaceuticals: head office in Malad (West), Mumbai and an office on S.G. Highway, Ahmedabad. Call ${site.contact.phone} or send a message.`,
+  path: '/contact',
+});
 
 /**
  * Mobile-first Contact Card with large tap targets and full email visibility

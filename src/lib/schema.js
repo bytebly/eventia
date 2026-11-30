@@ -1,4 +1,4 @@
-import { site } from '@/data/site';
+import { site, realSocial } from '@/data/site';
 import { SEGMENTS, productDescription, productUrl } from '@/data/products';
 
 const abs = (path) => `${site.url}${path}`;
@@ -14,7 +14,7 @@ export function siteGraph() {
     ...(o.postalCode ? { postalCode: o.postalCode } : {}),
     addressCountry: 'IN',
   });
-  const sameAs = site.social.filter((s) => s.href).map((s) => s.href);
+  const sameAs = realSocial.map((s) => s.href);
 
   return {
     '@context': 'https://schema.org',
@@ -24,7 +24,8 @@ export function siteGraph() {
         '@id': orgId,
         name: site.name,
         legalName: site.name,
-        alternateName: site.shortName,
+        alternateName: [site.shortName, ...site.alternateNames],
+        disambiguatingDescription: 'Indian pharmaceutical marketing company (est. 2019) with offices in Mumbai and Ahmedabad.',
         url: site.url,
         logo: { '@type': 'ImageObject', url: abs(site.logoPng), width: 512, height: 512 },
         image: abs('/opengraph-image.jpg'),
@@ -46,7 +47,12 @@ export function siteGraph() {
             availableLanguage: ['English', 'Hindi', 'Gujarati'],
           },
         ],
-        knowsAbout: ['Pharmaceutical marketing', 'Orthopaedics', 'Gynaecology', 'General practice', 'Nutraceuticals'],
+        knowsAbout: ['Pharmaceutical marketing', 'Orthopaedics', 'Gynaecology', 'General practice', 'Physician medicine', 'Nutraceuticals'],
+        hasCredential: [
+          { '@type': 'EducationalOccupationalCredential', name: 'ISO 9001:2015 Quality Management System certification', credentialCategory: 'certification' },
+          { '@type': 'EducationalOccupationalCredential', name: 'GMP (Good Manufacturing Practice) certification', credentialCategory: 'certification' },
+        ],
+        audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
         ...(sameAs.length ? { sameAs } : {}),
       },
       {
@@ -55,6 +61,7 @@ export function siteGraph() {
         url: site.url,
         name: site.name,
         inLanguage: site.locale,
+        alternateName: site.domain,
         publisher: { '@id': orgId },
       },
       ...site.offices.map((o) => ({
@@ -79,6 +86,24 @@ export function breadcrumb(items) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
+  };
+}
+
+/** WebPage / AboutPage / ContactPage / CollectionPage block – ties each page to the Organization entity. */
+export function webPage({ type = 'WebPage', name, description, path, image }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': abs(`${path === '/' ? '' : path}#webpage`),
+    url: abs(path === '/' ? '' : path),
+    name,
+    description,
+    inLanguage: site.locale,
+    isPartOf: { '@id': abs('/#website') },
+    about: { '@id': abs('/#organization') },
+    publisher: { '@id': abs('/#organization') },
+    ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: abs(image) } } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', 'main p:first-of-type'] },
   };
 }
 
@@ -112,6 +137,7 @@ export function productSchema(p) {
     url: abs(productUrl(p)),
     brand: { '@type': 'Brand', name: site.name },
     manufacturer: { '@id': abs('/#organization') },
+    audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Dosage form', value: p.form },
       ...(p.composition ? [{ '@type': 'PropertyValue', name: 'Composition', value: p.composition }] : []),

@@ -13,6 +13,12 @@ const aiCrawlers = [
   'Google-Extended',
   'Applebot-Extended',
   'Bingbot',
+  'Googlebot',
+  'Applebot',
+  'DuckAssistBot',
+  'Amazonbot',
+  'MistralAI-User',
+  'cohere-ai',
 ];
 
 export default function robots() {

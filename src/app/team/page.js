@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/ui/PageHero';
 import Photo from '@/components/ui/Photo';
 import { ClipReveal, Reveal, RevealText } from '@/components/ui/Reveal';
@@ -10,12 +11,12 @@ import { breadcrumb } from '@/lib/schema';
 import { owner, owners, teamPhotos } from '@/data/company';
 import { site } from '@/data/site';
 
-export const metadata = {
-  title: 'Our Team – People Behind Eventia',
+export const metadata = pageMeta({
+  title: 'Our Team \u2013 People Behind Eventia',
   description:
-    'Meet the Eventia Pharmaceuticals team: about 20 people serving around 3,000 clients across Gujarat, Maharashtra and Rajasthan.',
-  alternates: { canonical: '/team' },
-};
+    `Meet the Eventia Pharmaceuticals team: about ${site.facts.team} people serving around ${site.facts.clients.toLocaleString('en-IN')} clients across Gujarat, Maharashtra and Rajasthan.`,
+  path: '/team',
+});
 
 export default function TeamPage() {
   return (

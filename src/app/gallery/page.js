@@ -1,16 +1,17 @@
 import PageHero from '@/components/ui/PageHero';
+import { pageMeta } from '@/lib/seo';
 import GalleryGrid from '@/components/gallery/GalleryGrid';
 import CtaBand from '@/components/home/CtaBand';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumb } from '@/lib/schema';
 import { albums } from '@/data/gallery';
 
-export const metadata = {
-  title: 'Gallery – Events, Celebrations & Exhibitions',
+export const metadata = pageMeta({
+  title: 'Gallery \u2013 Events, Celebrations & Exhibitions',
   description:
-    'Photos from Eventia Pharmaceuticals events: celebrations, team moments and our stall at medical conferences and exhibitions.',
-  alternates: { canonical: '/gallery' },
-};
+    'Photos from Eventia Pharmaceuticals events: celebrations, team moments and our stall at medical conferences and exhibitions such as IPHEX, Delhi.',
+  path: '/gallery',
+});
 
 export default function GalleryPage() {
   return (

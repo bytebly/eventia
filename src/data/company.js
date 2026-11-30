@@ -1,3 +1,4 @@
+import { site } from './site';
 const img = (p) => `/images/${p}.webp`;
 
 export const segments = [
@@ -31,7 +32,7 @@ export const segments = [
 
 export const aboutParagraphs = [
   'Eventia Pharmaceuticals was established in 2019 with a simple purpose: to make quality pharmaceutical products accessible through reliable sourcing, responsible marketing and strong business partnerships.',
-  'Today we work with around 3,000 clients and a dedicated team of about 20 people, serving doctors and healthcare professionals in the orthopaedic, gynaecology, physician and general practice segments across Gujarat, Maharashtra and Rajasthan.',
+  `Today we work with around ${site.facts.clients.toLocaleString('en-IN')} clients and a dedicated team of about ${site.facts.team} people, serving doctors and healthcare professionals in the orthopaedic, gynaecology, physician and general practice segments across Gujarat, Maharashtra and Rajasthan.`,
   'Integrity, transparency and a commitment to customer satisfaction guide every relationship we build \u2013 with healthcare professionals, pharmaceutical manufacturers and business partners alike.',
   'Our operations are backed by ISO 9001:2015 (Quality Management System) and GMP certifications, reflecting our focus on professionalism and ethical business practices.',
 ];
@@ -179,7 +180,27 @@ export const faqs = [
   },
   {
     q: 'How large is the Eventia team and client base?',
-    a: 'Eventia works with around 3,000 clients and has a team of about 20 people.',
+    a: `Eventia works with around ${site.facts.clients.toLocaleString('en-IN')} clients and has a team of about ${site.facts.team} people.`,
+  },
+  {
+    q: 'Which pharma marketing company serves doctors in Ahmedabad, Mumbai and Gujarat?',
+    a: 'Eventia Pharmaceuticals (eventiapharma.com) is a pharmaceutical marketing company with a head office in Malad (West), Mumbai and an office on S.G. Highway, Ahmedabad. It promotes its brands to orthopaedic, gynaecology, physician and general practice doctors across Gujarat, Maharashtra and Rajasthan.',
+  },
+  {
+    q: 'What products does Eventia Pharmaceuticals offer?',
+    a: 'Eventia offers a catalogue of pharma brands in tablets, capsules, syrups, injections, infusions, sachets and gels, including Foleva XT, Evamin Forte, Evaflem SP and Evanerve NT. The full list with compositions is on the Products page.',
+  },
+  {
+    q: 'Who are Eventia\u2019s products meant for?',
+    a: 'Product information on this website is intended for registered medical practitioners and healthcare professionals. Patients should consult a qualified doctor and refer to the pack and prescribing information before using any medicine.',
+  },
+  {
+    q: 'Does Eventia Pharmaceuticals work with manufacturers and business partners?',
+    a: 'Yes. Eventia builds long-term relationships with pharmaceutical manufacturers, healthcare professionals and business partners through reliable sourcing, responsible marketing, integrity and transparency.',
+  },
+  {
+    q: 'When was Eventia Pharmaceuticals founded?',
+    a: 'Eventia Pharmaceuticals was established in 2019.',
   },
   {
     q: 'How can I contact Eventia Pharmaceuticals or become a business partner?',

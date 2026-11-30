@@ -1,11 +1,13 @@
 import LegalPage from '@/components/ui/LegalPage';
+import { pageMeta } from '@/lib/seo';
 import { site } from '@/data/site';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Disclaimer',
-  description: `Important information about the product and medical content on the ${site.name} website.`,
-  alternates: { canonical: '/disclaimer' },
-};
+  description:
+    `Important information about the product and medical content on the ${site.name} website.`,
+  path: '/disclaimer',
+});
 
 export default function DisclaimerPage() {
   return (

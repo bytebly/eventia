@@ -1,24 +1,27 @@
 import { Suspense } from 'react';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/ui/PageHero';
 import ProductCatalog from '@/components/products/ProductCatalog';
 import CtaBand from '@/components/home/CtaBand';
 import JsonLd from '@/components/seo/JsonLd';
-import { breadcrumb, productListSchema } from '@/lib/schema';
+import { breadcrumb, productListSchema , webPage } from '@/lib/schema';
 import { products } from '@/data/products';
 import UpcomingProducts from '@/components/products/UpcomingProducts';
 import Link from 'next/link';
 import { ArrowDown } from 'lucide-react';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: `Product Range \u2013 ${products.length} Pharma Brands`,
-  description: `Browse ${products.length} pharma brands from Eventia: orthopaedics, gynaecology, physician and general practice range in tablets, capsules, syrups, injections and gels.`,
-  alternates: { canonical: '/products' },
-};
+  description:
+    `Browse ${products.length} pharma brands from Eventia Pharmaceuticals: orthopaedics, gynaecology, physician and general practice range in tablets, capsules, syrups, injections and gels.`,
+  path: '/products',
+});
 
 export default function ProductsPage() {
   return (
     <>
-      <JsonLd data={[breadcrumb([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]), productListSchema(products)]} />
+      <JsonLd data={[
+        webPage({ type: 'CollectionPage', name: 'Eventia Pharmaceuticals product range', description: 'Catalogue of pharma brands from Eventia Pharmaceuticals.', path: '/products' }),breadcrumb([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]), productListSchema(products)]} />
       <PageHero
         title="Products"
         intro={`${products.length} brands across orthopaedics, gynaecology, physician and general practice.`}

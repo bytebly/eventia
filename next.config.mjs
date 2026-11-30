@@ -55,6 +55,17 @@ const nextConfig = {
     // images from a CMS or CDN, e.g. { protocol: 'https', hostname: 'cdn.example.com' }.
     remotePatterns: [],
   },
+  async redirects() {
+    // One canonical host: https://www.eventiapharma.com (apex domain redirects to www, permanently).
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'eventiapharma.com' }],
+        destination: 'https://www.eventiapharma.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

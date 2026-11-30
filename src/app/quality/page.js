@@ -1,4 +1,5 @@
 import Photo from '@/components/ui/Photo';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/ui/PageHero';
 import { Reveal, RevealText } from '@/components/ui/Reveal';
 import CtaBand from '@/components/home/CtaBand';
@@ -7,12 +8,12 @@ import { breadcrumb } from '@/lib/schema';
 import { certifications } from '@/data/company';
 import { cn } from '@/lib/utils';
 
-export const metadata = {
-  title: 'Quality & Certifications – ISO and GMP',
+export const metadata = pageMeta({
+  title: 'Quality & Certifications \u2013 ISO 9001:2015 and GMP',
   description:
     'Eventia Pharmaceuticals holds ISO 9001:2015 Quality Management System and GMP certificates for pharmaceuticals, nutraceuticals and ayurvedic products.',
-  alternates: { canonical: '/quality' },
-};
+  path: '/quality',
+});
 
 export default function QualityPage() {
   return (
