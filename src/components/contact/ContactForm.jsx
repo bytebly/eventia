@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, m } from 'motion/react';
-import { CircleAlert, CircleCheck, LoaderCircle, Send } from 'lucide-react';
+import { CircleAlert, CircleCheck, LoaderCircle, MessageCircle, Send } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { buildEnquiryMessage, whatsappLink } from '@/lib/whatsapp';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -37,6 +38,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [serverMessage, setServerMessage] = useState('');
+  const [waLink, setWaLink] = useState('');
   const startedAt = useRef(0);
   const formRef = useRef(null);
 
@@ -52,6 +54,7 @@ export default function ContactForm() {
   async function onSubmit(e) {
     e.preventDefault();
     if (status === 'sending') return;
+
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length) {
@@ -59,20 +62,31 @@ export default function ContactForm() {
       return;
     }
 
+    const link = whatsappLink(buildEnquiryMessage(values, product));
+    setWaLink(link);
     setStatus('sending');
     setServerMessage('');
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, startedAt: startedAt.current }),
+        body: JSON.stringify({
+          ...values,
+          product,
+          startedAt: startedAt.current,
+        }),
       });
       const data = await res.json().catch(() => ({}));
+
       if (res.ok && data.ok) {
         setStatus('success');
         setValues(empty);
+        // Open WhatsApp AFTER the API call succeeds so mobile browsers don't abort the fetch
+        window.open(link, '_blank', 'noopener,noreferrer');
         return;
       }
+
       if (data.errors) setErrors(data.errors);
       setServerMessage(data.message || 'Something went wrong. Please try again.');
       setStatus('error');
@@ -146,11 +160,22 @@ export default function ContactForm() {
               <CircleCheck aria-hidden="true" className="size-8 sm:size-10" />
             </m.span>
             <h2 className="h-sub mt-5 text-ink sm:mt-6">Thank you!</h2>
-            <p className="mt-3 max-w-sm text-[15px] text-ink-soft sm:text-base">Your message has been sent. Our team will get back to you shortly.</p>
+            <p className="mt-3 max-w-sm text-[15px] text-ink-soft sm:text-base">
+              Your enquiry has been received. For the fastest reply, tap below to send it to our team on WhatsApp too.
+            </p>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-bold text-white shadow-sm transition-colors hover:bg-[#20ba5a] sm:w-auto"
+            >
+              <MessageCircle aria-hidden="true" className="size-5" /> Send on WhatsApp
+            </a>
             <button
               type="button"
               onClick={() => {
                 setStatus('idle');
+                setWaLink('');
                 startedAt.current = Date.now();
               }}
               className="mt-7 min-h-12 w-full rounded-full border-2 border-brand px-7 py-3 font-semibold text-brand-deep transition-colors hover:bg-brand-deep hover:text-white sm:mt-8 sm:w-auto"
@@ -226,7 +251,17 @@ export default function ContactForm() {
               {status === 'error' && (
                 <p role="alert" className="mt-4 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-800">
                   <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                  {serverMessage}
+                  <span>
+                    {serverMessage}
+                    {waLink && (
+                      <>
+                        {' '}You can also{' '}
+                        <a href={waLink} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                          send this enquiry on WhatsApp
+                        </a>.
+                      </>
+                    )}
+                  </span>
                 </p>
               )}
             </div>
