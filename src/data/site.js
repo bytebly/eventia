@@ -79,7 +79,7 @@ export const site = {
 
   /** Add your real profile URLs – icons appear automatically for every entry that has an href.
    *  Entries containing "your-page" are placeholders and are ignored by the footer and the schema. */
-  social: [
+    social: [
     { name: 'Instagram', href: 'https://www.instagram.com/your-page/' },
     { name: 'Facebook', href: 'https://www.facebook.com/your-page/' },
     { name: 'LinkedIn', href: 'https://www.linkedin.com/company/your-page/' },
