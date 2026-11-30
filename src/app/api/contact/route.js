@@ -65,10 +65,12 @@ export async function POST(request) {
     await appendLead(parsed.data);
   } catch (err) {
     if (err instanceof SheetsNotConfiguredError) {
-      console.error('[contact] Google Sheets is not configured – submission rejected.');
-    } else {
-      console.error('[contact] Failed to store lead:', err?.message);
+      // Allow submission to succeed while Google Sheets isn't connected yet
+      console.warn('[contact] Google Sheets not configured yet — logged lead:', JSON.stringify(parsed.data));
+      return reply({ ok: true });
     }
+
+    console.error('[contact] Failed to store lead:', err?.message);
     return reply(
       { ok: false, message: `We couldn't send your message right now. Please email us at ${site.contact.email}.` },
       503,
@@ -77,5 +79,3 @@ export async function POST(request) {
 
   return reply({ ok: true });
 }
-
-// Anything other than POST is rejected (Next.js already answers 405 for undefined methods).
